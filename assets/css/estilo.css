@@ -332,6 +332,8 @@ html[data-epoca="anonovo"] .serpentinas { display: block; }
 .selo-giro__texto text { font: 800 11.6px var(--texto); letter-spacing: .115em; fill: currentColor; }
 .selo-giro__icone { width: 42%; height: 42%; --realce: #FFFFFF; }
 @keyframes girar { to { transform: rotate(360deg); } }
+/* As animações do topo descansam quando o topo sai da tela */
+.topo-fora .selo-giro__texto, .topo-fora .brilho, .topo-fora .serp { animation-play-state: paused; }
 
 .heroi__neve { display: none; }
 
@@ -360,10 +362,20 @@ html[data-epoca="anonovo"] .serpentinas { display: block; }
 .faixa__item .icone-g { width: 40px; height: 40px; flex: none; --realce: var(--faixa-icone); }
 .faixa__item p { display: grid; gap: 4px; }
 .faixa__item strong { font: 600 1.1rem/1.15 var(--titulo); letter-spacing: -.01em; }
-.faixa__item span { font-size: .86rem; line-height: 1.38; color: var(--faixa-suave); }
+.faixa__item span { font-size: .86rem; line-height: 1.38; color: var(--faixa-suave); text-wrap: balance; }
+.faixa__item--nota {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px;
+  padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, .17);
+}
 @media (min-width: 720px) {
-  .faixa__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-  .faixa__item { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .faixa__lista { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 26px; }
+  .faixa__item { grid-column: span 2; flex-direction: row; align-items: flex-start; gap: 14px; }
+  .faixa__item--nota { padding-bottom: 0; border-bottom: 0; align-items: flex-start; }
+  .faixa__item:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 1100px) {
+  .faixa__lista { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .faixa__item, .faixa__item:nth-child(n + 4) { grid-column: auto; flex-direction: column; gap: 12px; }
 }
 
 /* Seções: base */
@@ -392,6 +404,10 @@ html[data-epoca="anonovo"] .serpentinas { display: block; }
 }
 .cartao__icone svg { width: 36px; height: 36px; }
 .cartao h3 { font: 600 1.34rem/1.1 var(--titulo); letter-spacing: -.012em; padding-right: 28px; }
+.cartao__novo {
+  display: inline-block; margin-left: 6px; padding: 4px 7px 3px; border-radius: 6px; vertical-align: .34em;
+  background: var(--azul); color: #FFFFFF; font: 700 .62rem/1 var(--texto); letter-spacing: .13em; text-transform: uppercase;
+}
 .cartao p { margin-top: 6px; font-size: .96rem; line-height: 1.5; color: var(--tinta-suave); }
 .cartao__link {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 0;
@@ -437,6 +453,113 @@ html[data-epoca="anonovo"] .serpentinas { display: block; }
 @media (min-width: 1000px) {
   .cartoes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .cartao--destaque { grid-column: span 2; min-height: 330px; }
+}
+
+/* Setor de aquarismo: um aquário desenhado em CSS e SVG */
+.servicos { padding-bottom: clamp(26px, 3.4vw, 44px); }
+.aquario { background: var(--creme); padding: 0 0 clamp(76px, 10vw, 140px); }
+.aquario__tanque {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 28px;
+  padding: 64px 24px 268px; color: #FFFFFF;
+  background: linear-gradient(180deg, #2A64B8 0%, #1F4E9C 34%, #17408A 68%, #0F2F6C 100%);
+  box-shadow: var(--sombra-g);
+}
+.aquario__tanque::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(104deg, transparent 0 30%, rgba(255, 255, 255, .075) 32% 40%, transparent 42% 55%, rgba(255, 255, 255, .055) 57% 68%, transparent 70% 80%, rgba(255, 255, 255, .045) 82% 89%, transparent 91%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 86%); mask-image: linear-gradient(180deg, #000 0%, transparent 86%);
+}
+.aquario__tanque::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); pointer-events: none; }
+.aquario__texto { position: relative; z-index: 3; max-width: 31em; }
+.aquario .rotulo { color: #FFFFFF; }
+.aquario .rotulo::before { background: var(--amarelo); }
+.aquario h2 { font-size: clamp(2rem, 1.3rem + 3.1vw, 3.4rem); }
+.aquario h2 em { color: var(--amarelo); }
+.aquario__intro { margin-top: 16px; font-size: clamp(1.05rem, 1rem + .3vw, 1.18rem); line-height: 1.58; color: rgba(255, 255, 255, .9); }
+.aquario__lista { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font: 700 1.02rem/1.2 var(--texto); }
+.aquario__lista li { display: inline-flex; align-items: center; gap: 9px; }
+.aquario__lista li::before {
+  content: ""; flex: none; width: 13px; height: 13px; border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--amarelo); background: radial-gradient(circle at 34% 32%, rgba(255, 255, 255, .95) 0 15%, transparent 17%);
+}
+.aquario__botoes { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+
+.aquario__cena { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 252px; overflow: hidden; pointer-events: none; }
+.aq-areia { position: absolute; z-index: 2; left: 0; bottom: -1px; display: block; width: 100%; height: 46px; pointer-events: none; }
+.aq-onda {
+  position: absolute; z-index: 2; top: 0; left: 0; height: 20px; width: calc(100% + 240px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.2' d='M0 0H240V12Q180 22 120 12T0 12z'/%3E%3C/svg%3E") 0 0 / 240px 100% repeat-x;
+  animation: correr 9s linear infinite; will-change: transform;
+}
+.aq-onda--2 {
+  height: 28px; width: calc(100% + 320px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.11' d='M0 0H320V12Q240 22 160 12T0 12z'/%3E%3C/svg%3E") 0 0 / 320px 100% repeat-x;
+  animation: correr-longe 15s linear infinite reverse;
+}
+.aq-planta {
+  position: absolute; bottom: var(--b, 18px); width: var(--l, 22px); height: auto; transform-origin: 50% 100%;
+  animation: ondular var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; will-change: transform;
+}
+.aq-planta--1 { left: 7%; --l: 25px; --t: 6.5s; }
+.aq-planta--2 { left: 13.500%; --l: 17px; --b: 14px; --t: 5.2s; --d: -2s; }
+.aq-planta--3 { right: 8%; --l: 27px; --t: 7s; --d: -1s; }
+.aq-planta--4 { right: 15.500%; --l: 16px; --b: 12px; --t: 5.6s; --d: -3s; }
+.aq-nado {
+  position: absolute; left: 0; top: var(--y, 30%); width: 100%; height: 0;
+  animation: nadar var(--t, 28s) linear var(--d, 0s) infinite; will-change: transform, opacity;
+}
+.aq-nado--volta { animation-direction: reverse; }
+.aq-peixe {
+  position: absolute; left: 0; top: 0; width: var(--tam, 56px); aspect-ratio: 48 / 32;
+  animation: boiar 3.6s ease-in-out infinite alternate; will-change: transform;
+}
+.aq-nado--volta .aq-peixe { transform: scaleX(-1); animation-name: boiar-volta; }
+.aq-peixe__corpo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.aq-peixe__cauda {
+  position: absolute; right: 93%; top: 8%; width: 30%; height: 84%; transform-origin: 100% 50%;
+  animation: abanar .62s ease-in-out infinite alternate; will-change: transform;
+}
+.aq-bolha {
+  position: absolute; left: var(--x); top: 100%; width: var(--s); height: 100%;
+  animation: subir var(--t, 10s) linear var(--d, 0s) infinite; will-change: transform, opacity;
+}
+.aq-bolha i {
+  display: block; width: var(--s); height: var(--s); border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .72);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .92) 0 13%, rgba(255, 255, 255, .1) 15% 100%);
+  animation: oscilar 2.6s ease-in-out infinite alternate; will-change: transform;
+}
+.aquario__tanque.dormindo .aq-onda, .aquario__tanque.dormindo .aq-planta, .aquario__tanque.dormindo .aq-nado, .aquario__tanque.dormindo .aq-peixe,
+.aquario__tanque.dormindo .aq-peixe__cauda, .aquario__tanque.dormindo .aq-bolha, .aquario__tanque.dormindo .aq-bolha i { animation-play-state: paused; }
+@keyframes correr { to { transform: translateX(-240px); } }
+@keyframes correr-longe { to { transform: translateX(-320px); } }
+@keyframes ondular { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes nadar { 0% { transform: translateX(-90px); opacity: 0; } 7%, 93% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+@keyframes boiar { from { transform: translateY(-5px) rotate(-2.500deg); } to { transform: translateY(5px) rotate(2.500deg); } }
+@keyframes boiar-volta { from { transform: scaleX(-1) translateY(-5px) rotate(-2.500deg); } to { transform: scaleX(-1) translateY(5px) rotate(2.500deg); } }
+@keyframes abanar { from { transform: scaleX(1) skewY(-7deg); } to { transform: scaleX(.64) skewY(7deg); } }
+@keyframes subir { 0% { transform: translateY(0); opacity: 0; } 8%, 82% { opacity: .9; } 100% { transform: translateY(-93%); opacity: 0; } }
+@keyframes oscilar { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+/* No celular o aquário leva menos peças, para ficar bem leve */
+@media (max-width: 559px) { .aq-bolha:nth-last-of-type(3n + 1), .aq-onda--2 { display: none; } }
+@media (min-width: 560px) {
+  .aquario__tanque { padding-left: clamp(28px, 5vw, 44px); padding-right: clamp(28px, 5vw, 44px); }
+  .aquario__botoes { flex-direction: row; flex-wrap: wrap; }
+}
+@media (min-width: 900px) {
+  .aquario__tanque {
+    display: flex; align-items: center; min-height: 470px;
+    padding: clamp(70px, 6.6vw, 96px) clamp(44px, 5.4vw, 76px) clamp(96px, 8.4vw, 120px);
+  }
+  .aquario__texto { width: 52%; max-width: 35em; }
+  .aquario__cena { top: 0; left: 52%; height: auto; }
+  .aq-areia { height: 58px; }
+  .aq-peixe { width: calc(var(--tam, 56px) * 1.45); }
+  .aq-bolha i { transform-origin: 50% 0; scale: 1.25; }
+  .aq-planta--1 { --l: 38px; --b: 26px; }
+  .aq-planta--2 { --l: 26px; --b: 20px; }
+  .aq-planta--3 { --l: 42px; --b: 26px; }
+  .aq-planta--4 { --l: 25px; --b: 18px; }
 }
 
 /* Galeria */
@@ -621,33 +744,40 @@ html[data-epoca="anonovo"] .serpentinas { display: block; }
   .flutuante span { position: static; width: auto; height: auto; clip-path: none; }
 }
 
-/* Seletor de prévia */
+/* Seletor de prévia: uma aba na margem da página, que só abre ao clicar */
 .previa {
-  position: fixed; z-index: 60; left: max(10px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
-  display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 14px;
+  --aba-l: clamp(18px, 5vw - 8px, 34px);
+  position: fixed; z-index: 60; left: 0; bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex; align-items: stretch; border-radius: 0 12px 12px 0;
   background: rgba(14, 21, 40, .95); color: #FFFFFF;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13), 0 16px 30px -12px rgba(0, 0, 0, .55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 16px 30px -12px rgba(0, 0, 0, .55);
 }
 .previa button { font: inherit; color: inherit; background: none; border: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .previa__aba {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 6px;
-  font: 700 .66rem/1 var(--texto) !important; letter-spacing: .17em; text-transform: uppercase; color: rgba(255, 255, 255, .72) !important;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: var(--aba-l); padding: 13px 0 !important; writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 700 .56rem/1 var(--texto) !important; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+  color: rgba(255, 255, 255, .8) !important; transition: color .2s;
 }
-.previa__aba svg { width: 15px; height: 15px; }
-.previa__opcoes { display: flex; gap: 3px; }
+.previa__aba::after { content: ""; position: absolute; inset: -8px 0 -8px -10px; }
+.previa__aba svg { width: 12px; height: 12px; flex: none; }
+.previa__opcoes { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 6px 6px 6px 2px; animation: abrir-previa .24s var(--curva); }
 .previa__opcoes button {
-  padding: 10px 7px; border-radius: 9px; font: 700 .76rem/1 var(--texto); color: rgba(255, 255, 255, .86);
+  padding: 11px 14px; border-radius: 9px; font: 700 .82rem/1 var(--texto); color: rgba(255, 255, 255, .88); text-align: left; white-space: nowrap;
   transition: background-color .2s, color .2s, transform .15s;
 }
-.previa__opcoes button:active { transform: scale(.95); }
+.previa__opcoes button:active { transform: scale(.96); }
 .previa__opcoes button[aria-pressed="true"] { background: var(--amarelo); color: var(--tinta); }
 .previa.fechada .previa__opcoes { display: none; }
-.previa.fechada .previa__aba { padding: 6px 8px; }
-@media (max-width: 369px) { .previa__aba span { display: none; } }
-@media (hover: hover) { .previa__opcoes button:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, .12); } }
+@keyframes abrir-previa { from { opacity: 0; transform: translateX(-8px); } }
+@media (hover: hover) {
+  .previa__aba:hover { color: #FFFFFF !important; }
+  .previa__opcoes button:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, .12); }
+}
 @media (min-width: 860px) {
-  .previa { left: 24px; bottom: 24px; gap: 6px; padding: 7px; }
-  .previa__opcoes button { padding: 9px 11px; font-size: .82rem; }
+  .previa { bottom: 28px; }
+  .previa__aba { padding: 16px 0 !important; gap: 8px; font-size: .66rem !important; }
+  .previa__aba svg { width: 15px; height: 15px; }
 }
 
 /* ============ 5. Épocas ============ */
@@ -891,5 +1021,12 @@ html[data-epoca="anonovo"] .rotulo::before { background: var(--ouro); }
   .js .revelar { opacity: 1; transform: none; transition: none; }
   .selo-giro__texto, .brilho, .serp, .bolha, .tacas__brilho path, .status.aberto .status__ponto::after, .contagem__numero.tique { animation: none !important; }
   .bolha { opacity: .7; }
+  .aq-onda, .aq-planta, .aq-peixe, .aq-peixe__cauda, .aq-bolha i, .previa__opcoes { animation: none !important; }
+  .aq-nado { animation: none !important; transform: translateX(var(--parado, 30%)); }
+  .aq-nado--1 { --parado: 14%; }
+  .aq-nado--2 { --parado: 58%; }
+  .aq-nado--3 { --parado: 36%; }
+  .aq-bolha { animation: none !important; opacity: .85; transform: translateY(-38%); }
+  .aq-bolha:nth-of-type(even) { transform: translateY(-66%); }
   .botao, .cartao, .cartao__icone, .flutuante, .retrato__moldura img, .racao img { transition: none; }
 }

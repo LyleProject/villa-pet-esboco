@@ -76,7 +76,7 @@
   "areaServed": "Caieiras, SP",
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "20:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "14:00" }
   ]
 }
 </script>
@@ -233,7 +233,7 @@
   <!-- DESTAQUES -->
   <section class="faixa" aria-label="Destaques da Villa Pet">
     <ul class="cont faixa__lista">
-      <li class="faixa__item revelar">
+      <li class="faixa__item faixa__item--nota revelar">
         <svg class="icone-g" aria-hidden="true"><use href="#i-estrela"/></svg>
         <p><strong>Nota 5,0 no Google</strong><span>51 avaliações de clientes</span></p>
       </li>
@@ -246,8 +246,12 @@
         <p><strong>Banho e tosa</strong><span>Para todos os portes, do pequeno ao grandão</span></p>
       </li>
       <li class="faixa__item revelar" style="--i:3">
+        <svg class="icone-g" aria-hidden="true"><use href="#i-peixe"/></svg>
+        <p><strong>Setor de aquarismo</strong><span>Peixes, aquários e tudo para o seu aquário</span></p>
+      </li>
+      <li class="faixa__item revelar" style="--i:4">
         <svg class="icone-g" aria-hidden="true"><use href="#i-sol"/></svg>
-        <p><strong>Domingo também</strong><span>Aberto aos domingos de manhã</span></p>
+        <p><strong>Domingo também</strong><span>Aberto aos domingos, <span class="junto">das 8h às 14h</span></span></p>
       </li>
     </ul>
   </section>
@@ -421,8 +425,8 @@
         <li class="cartao revelar" style="--i:1">
           <span class="cartao__num" aria-hidden="true">04</span>
           <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-peixe"/></svg></span>
-          <h3>Aquarismo</h3>
-          <p>Nosso setor mais novo, para quem é apaixonado por aquário.</p>
+          <h3>Aquarismo <span class="cartao__novo">Novo</span></h3>
+          <p>Nosso setor de aquarismo: peixes, aquários, filtros e tudo para montar e manter o seu aquário. Venha conhecer.</p>
           <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20o%20setor%20de%20aquarismo." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre aquarismo">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </li>
         <li class="cartao revelar" style="--i:2">
@@ -440,6 +444,52 @@
           <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20acess%C3%B3rios." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre acessórios">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- SETOR DE AQUARISMO -->
+  <section class="aquario" id="aquarismo" aria-labelledby="aquarismo-titulo">
+    <div class="cont">
+      <div class="aquario__tanque revelar" data-aquario>
+        <div class="aquario__cena" aria-hidden="true">
+          <svg class="aq-planta aq-planta--1" viewBox="0 0 24 120"><path fill="#1E8C70" d="M9 120C1 98 20 82 11 60 4 42 19 24 12 2c13 22 0 40 6 58 8 22-9 38-2 60z"/></svg>
+          <svg class="aq-planta aq-planta--2" viewBox="0 0 24 120"><path fill="#35AE88" d="M9 120C1 98 20 82 11 60 4 42 19 24 12 2c13 22 0 40 6 58 8 22-9 38-2 60z"/></svg>
+          <svg class="aq-planta aq-planta--3" viewBox="0 0 24 120"><path fill="#1E8C70" d="M9 120C1 98 20 82 11 60 4 42 19 24 12 2c13 22 0 40 6 58 8 22-9 38-2 60z"/></svg>
+          <svg class="aq-planta aq-planta--4" viewBox="0 0 24 120"><path fill="#35AE88" d="M9 120C1 98 20 82 11 60 4 42 19 24 12 2c13 22 0 40 6 58 8 22-9 38-2 60z"/></svg>
+          <span class="aq-nado aq-nado--1" style="--y:24%;--tam:62px;--t:26s;--d:-4s"><span class="aq-peixe"><svg class="aq-peixe__cauda" viewBox="0 0 16 28"><path fill="#D97800" d="M16 14L1 1c4 8 4 18 0 26z"/></svg><svg class="aq-peixe__corpo" viewBox="0 0 48 32"><path fill="#D97800" d="M17 7C21-1 31 0 32 6z"/><path fill="#F39200" d="M2 16C10 3 32 1 46 16 32 31 10 29 2 16z"/><path fill="#FFC20E" d="M9 19c8 7 23 7 33-2-9 12-27 12-33 2z"/><path fill="#D97800" d="M25 17c-2 5-5 7-9 7 1-3 2-5 3-8z"/><circle cx="37" cy="13" r="2.600" fill="#FFFFFF"/><circle cx="37.600" cy="13" r="1.300" fill="#14213D"/></svg></span></span>
+          <span class="aq-nado aq-nado--2 aq-nado--volta" style="--y:50%;--tam:46px;--t:33s;--d:-19s"><span class="aq-peixe"><svg class="aq-peixe__cauda" viewBox="0 0 16 28"><path fill="#F39200" d="M16 14L1 1c4 8 4 18 0 26z"/></svg><svg class="aq-peixe__corpo" viewBox="0 0 48 32"><path fill="#F39200" d="M17 7C21-1 31 0 32 6z"/><path fill="#FFC20E" d="M2 16C10 3 32 1 46 16 32 31 10 29 2 16z"/><path fill="#FFE08A" d="M9 19c8 7 23 7 33-2-9 12-27 12-33 2z"/><path fill="#F39200" d="M25 17c-2 5-5 7-9 7 1-3 2-5 3-8z"/><circle cx="37" cy="13" r="2.600" fill="#FFFFFF"/><circle cx="37.600" cy="13" r="1.300" fill="#14213D"/></svg></span></span>
+          <span class="aq-nado aq-nado--3" style="--y:66%;--tam:34px;--t:21s;--d:-11s"><span class="aq-peixe"><svg class="aq-peixe__cauda" viewBox="0 0 16 28"><path fill="#F39200" d="M16 14L1 1c4 8 4 18 0 26z"/></svg><svg class="aq-peixe__corpo" viewBox="0 0 48 32"><path fill="#F39200" d="M17 7C21-1 31 0 32 6z"/><path fill="#FFF8EC" d="M2 16C10 3 32 1 46 16 32 31 10 29 2 16z"/><path fill="#FFD9A8" d="M9 19c8 7 23 7 33-2-9 12-27 12-33 2z"/><path fill="#F39200" d="M25 17c-2 5-5 7-9 7 1-3 2-5 3-8z"/><circle cx="37" cy="13" r="2.600" fill="#FFFFFF"/><circle cx="37.600" cy="13" r="1.300" fill="#14213D"/></svg></span></span>
+          <span class="aq-bolha" style="--x:12%;--s:9px;--t:9s;--d:-1s"><i></i></span>
+          <span class="aq-bolha" style="--x:21%;--s:14px;--t:12s;--d:-7s"><i></i></span>
+          <span class="aq-bolha" style="--x:34%;--s:7px;--t:8s;--d:-4s"><i></i></span>
+          <span class="aq-bolha" style="--x:47%;--s:11px;--t:11s;--d:-9s"><i></i></span>
+          <span class="aq-bolha" style="--x:58%;--s:6px;--t:7s;--d:-2s"><i></i></span>
+          <span class="aq-bolha" style="--x:69%;--s:13px;--t:13s;--d:-5s"><i></i></span>
+          <span class="aq-bolha" style="--x:80%;--s:8px;--t:9s;--d:-6s"><i></i></span>
+          <span class="aq-bolha" style="--x:90%;--s:10px;--t:10s;--d:-3s"><i></i></span>
+        </div>
+        <svg class="aq-areia" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#E9CF9B" d="M0 30C160 8 300 36 480 24 680 10 820 38 1000 22c90-8 150 2 200-4v42H0z"/><path fill="#F6E3BC" d="M0 40C180 22 330 46 520 36c200-12 330 14 500 2 80-6 140 0 180-2v24H0z"/></svg>
+        <span class="aq-onda aq-onda--1" aria-hidden="true"></span>
+        <span class="aq-onda aq-onda--2" aria-hidden="true"></span>
+        <div class="aquario__texto">
+          <p class="rotulo">Novidade na loja</p>
+          <h2 id="aquarismo-titulo">Conheça o nosso <em>setor de aquarismo.</em></h2>
+          <p class="aquario__intro">Agora a Villa Pet tem um setor só de aquarismo, com tudo para montar e manter o seu aquário.</p>
+          <ul class="aquario__lista">
+            <li>Peixes</li>
+            <li>Aquários</li>
+            <li>Filtros</li>
+          </ul>
+          <div class="aquario__botoes">
+            <a class="botao" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20o%20setor%20de%20aquarismo." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre o setor de aquarismo">
+              <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Falar no WhatsApp
+            </a>
+            <a class="botao botao--contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Villa+Pet%2C+R.+Ang%C3%A9lica%2C+21+-+Vera+Tereza%2C+Caieiras+-+SP%2C+07717-430" target="_blank" rel="noopener">
+              <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>Como chegar
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -585,7 +635,7 @@
           <h3><svg class="icone" aria-hidden="true"><use href="#i-relogio"/></svg>Horário</h3>
           <dl class="horarios">
             <div data-dias="1,2,3,4,5,6"><dt>Segunda a sábado</dt><dd>das 9h às 20h</dd></div>
-            <div data-dias="0"><dt>Domingo</dt><dd>das 9h às 14h</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>das 8h às 14h</dd></div>
           </dl>
           <p class="status status--claro" data-status="longo" hidden><span class="status__ponto" aria-hidden="true"></span><span data-status-texto></span></p>
         </div>
@@ -630,7 +680,7 @@
     </div>
     <div class="rodape__coluna">
       <h2>Horário</h2>
-      <p>Segunda a sábado, das 9h às 20h<br>Domingo, das 9h às 14h</p>
+      <p>Segunda a sábado, das 9h às 20h<br>Domingo, das 8h às 14h</p>
     </div>
   </div>
   <div class="cont rodape__base">
@@ -643,8 +693,8 @@
   <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg><span>WhatsApp</span>
 </a>
 
-<aside class="previa" data-previa aria-label="Prévia das versões do site">
-  <button class="previa__aba" type="button" data-previa-aba aria-expanded="true" aria-controls="previa-opcoes">
+<aside class="previa fechada" data-previa aria-label="Prévia das versões do site">
+  <button class="previa__aba" type="button" data-previa-aba aria-expanded="false" aria-controls="previa-opcoes">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     <span>Prévia</span>
   </button>

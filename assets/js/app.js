@@ -7,7 +7,7 @@ const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- Horário de funcionamento (America/Sao_Paulo) ---------- */
 // Para trocar o horário, altere aqui e no texto da seção "Horário e endereço".
 const HORARIOS = {
-  0: [9, 14], // domingo
+  0: [8, 14], // domingo
   1: [9, 20], 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [9, 20], // segunda a sábado
 };
 const DIAS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
@@ -89,6 +89,17 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
 }
+// As animações do topo descansam quando o topo sai da tela
+const heroi = document.querySelector('.heroi');
+if (heroi && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { raiz.classList.toggle('topo-fora', !e.isIntersecting); }).observe(heroi);
+}
+
+// O aquário só se mexe quando está na tela
+const aquario = document.querySelector('[data-aquario]');
+if (aquario && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { aquario.classList.toggle('dormindo', !e.isIntersecting); }).observe(aquario);
+}
 window.villaPetPronto = true;
 
 /* ---------- Versões de época ---------- */
@@ -123,6 +134,7 @@ async function aplicarEpoca(epoca) {
 document.querySelectorAll('[data-epoca-botao]').forEach((botao) => {
   botao.addEventListener('click', () => {
     const epoca = botao.dataset.epocaBotao;
+    abrirPrevia(false);
     if (epoca === raiz.dataset.epoca) return;
     const url = new URL(location.href);
     url.searchParams.set('previa', NOMES_NA_URL[epoca]);
@@ -132,12 +144,16 @@ document.querySelectorAll('[data-epoca-botao]').forEach((botao) => {
   });
 });
 
+// O seletor fica recolhido na margem e só abre ao clicar na aba
 const previa = document.querySelector('[data-previa]');
 const aba = document.querySelector('[data-previa-aba]');
-aba.addEventListener('click', () => {
-  const fechada = previa.classList.toggle('fechada');
-  aba.setAttribute('aria-expanded', String(!fechada));
-});
+function abrirPrevia(aberta) {
+  previa.classList.toggle('fechada', !aberta);
+  aba.setAttribute('aria-expanded', String(aberta));
+}
+aba.addEventListener('click', () => abrirPrevia(previa.classList.contains('fechada')));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirPrevia(false); });
+document.addEventListener('pointerdown', (e) => { if (!previa.contains(e.target)) abrirPrevia(false); });
 
 movimentoReduzido.addEventListener?.('change', () => aplicarEpoca(raiz.dataset.epoca));
 aplicarEpoca(raiz.dataset.epoca || 'padrao');
