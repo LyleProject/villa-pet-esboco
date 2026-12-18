@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-epoca="padrao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Pet | Pet shop em Caieiras: banho e tosa e leva e traz</title>
+<meta name="description" content="Pet shop em Caieiras com banho e tosa para todos os portes, leva e traz, rações, aquarismo, aves e acessórios. Nota 5,0 no Google. Agende pelo WhatsApp.">
+<link rel="canonical" href="https://lyleproject.github.io/villa-pet-esboco/">
+<meta name="theme-color" content="#FFF8EC">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Villa Pet">
+<meta property="og:title" content="Villa Pet | Pet shop em Caieiras">
+<meta property="og:description" content="Banho e tosa, rações e tudo para o seu pet em Caieiras, com leva e traz. Agende pelo WhatsApp.">
+<meta property="og:url" content="https://lyleproject.github.io/villa-pet-esboco/">
+<meta property="og:image" content="https://lyleproject.github.io/villa-pet-esboco/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fachada da Villa Pet, em Caieiras, com o letreiro laranja e o toldo azul">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<script>
+(function () {
+  var raiz = document.documentElement, epoca = 'padrao';
+  try {
+    var nomes = { 'natal': 'natal', 'ano-novo': 'anonovo', 'anonovo': 'anonovo', 'ano-todo': 'padrao', 'padrao': 'padrao' };
+    var pedido = new URLSearchParams(location.search).get('previa');
+    if (pedido && nomes[pedido]) {
+      epoca = nomes[pedido];
+    } else {
+      var partes = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      var mes = 0, dia = 0;
+      partes.forEach(function (p) { if (p.type === 'month') mes = +p.value; if (p.type === 'day') dia = +p.value; });
+      if (mes === 12 && dia <= 25) epoca = 'natal';
+      else if (mes === 12) epoca = 'anonovo';
+    }
+  } catch (erro) {}
+  raiz.setAttribute('data-epoca', epoca);
+  if ('noModule' in HTMLScriptElement.prototype && 'IntersectionObserver' in window) {
+    raiz.classList.add('js');
+    setTimeout(function () { if (!window.villaPetPronto) raiz.classList.remove('js'); }, 3500);
+  }
+})();
+</script>
+
+<link rel="preload" href="assets/fonts/fraunces-italico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css">
+<script type="module" src="assets/js/app.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PetStore",
+  "name": "Villa Pet",
+  "description": "Pet shop em Caieiras com banho e tosa, leva e traz, rações, aquarismo, aves e acessórios.",
+  "url": "https://lyleproject.github.io/villa-pet-esboco/",
+  "image": "https://lyleproject.github.io/villa-pet-esboco/assets/img/compartilhar.jpg",
+  "telephone": "+55-11-97108-8719",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "R. Angélica, 21, Vera Tereza",
+    "addressLocality": "Caieiras",
+    "addressRegion": "SP",
+    "postalCode": "07717-430",
+    "addressCountry": "BR"
+  },
+  "areaServed": "Caieiras, SP",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+
+    <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.500s-7-6.300-7-11.500a7 7 0 0 1 14 0c0 5.200-7 11.500-7 11.500z"/><circle cx="12" cy="10" r="2.500"/></g></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></g></symbol>
+    <symbol id="i-estrela-cheia" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.300l2.950 6.250 6.850.850-5.050 4.700 1.300 6.800L12 17.550 5.950 20.900l1.300-6.800L2.200 9.400l6.850-.850z"/></symbol>
+    <symbol id="i-pata" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 12.300c-2.900 0-5.300 2.400-5.300 4.900 0 1.800 1.400 2.900 3 2.900.9 0 1.600-.4 2.300-.4s1.400.4 2.300.4c1.600 0 3-1.100 3-2.900 0-2.500-2.400-4.900-5.300-4.900z"/><ellipse cx="5.900" cy="10.400" rx="1.750" ry="2.250" transform="rotate(-18 5.900 10.400)"/><ellipse cx="9.700" cy="6.600" rx="1.750" ry="2.350" transform="rotate(-6 9.700 6.600)"/><ellipse cx="14.300" cy="6.600" rx="1.750" ry="2.350" transform="rotate(6 14.300 6.600)"/><ellipse cx="18.100" cy="10.400" rx="1.750" ry="2.250" transform="rotate(18 18.100 10.400)"/></g></symbol>
+
+    <symbol id="i-estrela" viewBox="0 0 48 48"><path fill="var(--realce, none)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M24 7l4.300 11.200 12 .700-9.300 7.600 3 11.600L24 31.600 14 38.100l3-11.600-9.300-7.600 12-.700z"/></symbol>
+    <symbol id="i-carro" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 32H7a2 2 0 0 1-2-2v-5.300a2 2 0 0 1 1.300-1.900L12 21l3.800-6.500a3 3 0 0 1 2.600-1.500h11.500a3 3 0 0 1 2.500 1.300L37 21l4.500 1.300a2 2 0 0 1 1.500 1.900V30a2 2 0 0 1-2 2h-2.500"/><path d="M18.500 32h11M12 21h25M24.500 13v8"/><circle cx="14" cy="32" r="4.500" fill="var(--realce, none)"/><circle cx="34" cy="32" r="4.500" fill="var(--realce, none)"/></g></symbol>
+    <symbol id="i-banho" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.500" cy="14" r="3" fill="var(--realce, none)" stroke="none"/><circle cx="41" cy="17.500" r="2" fill="var(--realce, none)" stroke="none"/><circle cx="39.500" cy="9.500" r="2.500"/><path d="M16 25v-5a8 8 0 0 1 16 0v5"/><path d="M17.200 15.800L13 9.500l7.500 3.200M30.800 15.800L35 9.500l-7.500 3.200"/><path d="M22.800 22.300h2.400"/><path d="M5 25h38"/><path d="M8 25v5a9 9 0 0 0 9 9h14a9 9 0 0 0 9-9v-5"/><path d="M15 39l-1.500 4M33 39l1.500 4"/></g><circle cx="21" cy="19.300" r="1.100" fill="currentColor"/><circle cx="27" cy="19.300" r="1.100" fill="currentColor"/></symbol>
+    <symbol id="i-racao" viewBox="0 0 48 48"><circle cx="24" cy="27" r="7" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l-2.500 6L35 38a3 3 0 0 1-3 3.500H16a3 3 0 0 1-3-3.500l3.500-24z"/><path d="M16.500 14h15"/></g><g fill="currentColor"><ellipse cx="24" cy="29" rx="2.800" ry="2.300"/><circle cx="20.300" cy="26.300" r="1.200"/><circle cx="22.700" cy="24" r="1.200"/><circle cx="25.300" cy="24" r="1.200"/><circle cx="27.700" cy="26.300" r="1.200"/></g></symbol>
+    <symbol id="i-peixe" viewBox="0 0 48 48"><circle cx="9" cy="9.500" r="2.800" fill="var(--realce, none)"/><circle cx="15.500" cy="5.500" r="1.600" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27c4-7 10-11 17-11 6.500 0 11.500 4 14.500 11-3 7-8 11-14.500 11-7 0-13-4-17-11z"/><path d="M36.500 27l7.500-7v14z"/><path d="M19.500 19c2.400 4.800 2.400 11.200 0 16"/><path d="M26 23c2 1.200 3.300 3.200 3.700 5.500"/></g><circle cx="12.500" cy="25" r="1.300" fill="currentColor"/></symbol>
+    <symbol id="i-ave" viewBox="0 0 48 48"><circle cx="27.300" cy="19.300" r="2.700" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="17" r="7"/><path d="M26.500 10.500c-.500-3-2.500-5.500-5.500-6.500M30.500 10c.300-2.500-.300-4.800-1.700-6.800M23.500 12.500c-1.800-2.300-4.500-3.700-8-3.700"/><path d="M35.600 15.200l4.400 2.300-4.800 1.900"/><path d="M23.300 21.300c-4.500 3-7.700 8.500-8.600 15.200L9 45l9-3.500c8 .500 15.500-5 17-13.500.3-1.700.4-3.200.300-4.700"/><path d="M27.500 27.500c-.700 4.300-3.700 7.700-8 9.200"/><path d="M26 39.500V44M20 44h22"/></g><circle cx="31.300" cy="15.500" r="1.100" fill="currentColor"/></symbol>
+    <symbol id="i-osso" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="36.500" cy="10.500" r="5.500" fill="var(--realce, none)"/><path d="M32.300 7.500c2.600 1.300 5.800 1.300 8.400 0"/><g transform="rotate(-20 23 29)"><path d="M13 25a4 4 0 1 0-6.500 3.100A4 4 0 1 0 13 33h20a4 4 0 1 0 6.500-3.100A4 4 0 1 0 33 25z"/></g></g></symbol>
+    <symbol id="i-sol" viewBox="0 0 48 48"><path d="M12 33a12 12 0 0 1 24 0z" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 33a12 12 0 0 1 24 0"/><path d="M4 33h40M13 39.500h22"/><path d="M24 9v5M8.400 17.400l3.500 3.500M39.600 17.400l-3.500 3.500"/></g></symbol>
+
+    <symbol id="i-casa" viewBox="0 0 48 48"><path d="M19.500 39V28h9v11z" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 23L24 8l17 15"/><path d="M11.500 20v19h25V20"/><path d="M19.500 39V28h9v11"/></g></symbol>
+    <symbol id="i-plaquinha" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="29" r="12" fill="var(--realce, none)"/><circle cx="24" cy="11.500" r="3.500"/><path d="M24 15v2M18.500 27.500h11M18.500 32.500h7"/></g></symbol>
+    <symbol id="i-cama" viewBox="0 0 48 48"><path d="M12 31c2-3.500 6.500-5.500 12-5.500s10 2 12 5.500v2H12z" fill="var(--realce, none)"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 31c0-7 8-12 18-12s18 5 18 12v3.500a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M12 32c2-3.500 6.500-5.500 12-5.500s10 2 12 5.500"/></g></symbol>
+    <symbol id="i-musica" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 34V13l18-4.500V30"/><path d="M18 19l18-4.500"/><circle cx="13.500" cy="34" r="4.500" fill="var(--realce, none)"/><circle cx="31.500" cy="30" r="4.500" fill="var(--realce, none)"/></g></symbol>
+    <symbol id="i-bola" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14" fill="var(--realce, none)"/><path d="M12.500 16c7 4 16 4 23 0M12.500 32c7-4 16-4 23 0"/></g></symbol>
+    <symbol id="i-coracao" viewBox="0 0 48 48"><path fill="var(--realce, none)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M24 40S8 30 8 18.500A8.500 8.500 0 0 1 24 14a8.500 8.500 0 0 1 16 4.500C40 30 24 40 24 40z"/></symbol>
+  </defs>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="topo-epoca" aria-hidden="true">
+  <canvas class="guirlanda" data-guirlanda></canvas>
+  <div class="serpentinas" data-serpentinas></div>
+</div>
+
+<header class="cabecalho" data-cabecalho>
+  <div class="cabecalho__dentro">
+    <a class="marca" href="#topo" aria-label="Villa Pet, voltar ao início">
+      <span class="logotipo logotipo--mini" aria-hidden="true">
+        <span class="logotipo__villa">Villa<svg class="gorro" viewBox="0 0 130 110"><use href="#gorro-desenho"/></svg></span>
+        <span class="logotipo__pet"><svg class="logotipo__telhado" viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M5 29L60 6l55 23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pet</span>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Seções do site">
+      <a href="#servicos">Serviços</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#loja">A loja</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#onde">Onde estamos</a>
+    </nav>
+    <div class="cabecalho__acoes">
+      <p class="status" data-status="curto" hidden><span class="status__ponto" aria-hidden="true"></span><span data-status-texto></span></p>
+      <a class="botao botao--mini" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20banho." target="_blank" rel="noopener">
+        <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Agendar
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- TOPO -->
+  <section class="heroi" id="topo" aria-labelledby="titulo">
+    <div class="heroi__fundo" aria-hidden="true">
+      <span class="heroi__sol"></span>
+      <span class="brilho brilho--1"></span><span class="brilho brilho--2"></span><span class="brilho brilho--3"></span><span class="brilho brilho--4"></span><span class="brilho brilho--5"></span><span class="brilho brilho--6"></span>
+      <canvas class="cena cena--estrelas" data-cena="estrelas"></canvas>
+      <canvas class="cena cena--fundo" data-cena="fundo"></canvas>
+    </div>
+
+    <div class="cont heroi__grade">
+      <div class="heroi__texto">
+        <p class="sobretitulo"><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>Pet shop em Caieiras/SP</p>
+        <h1 id="titulo">
+          <span class="logotipo logotipo--grande">
+            <span class="logotipo__villa">Villa<svg class="gorro" viewBox="0 0 130 110" aria-hidden="true">
+              <defs>
+                <linearGradient id="gorro-vermelho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0505A"/><stop offset=".5" stop-color="#C8141F"/><stop offset="1" stop-color="#7C0A12"/></linearGradient>
+                <radialGradient id="gorro-branco" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1F4F8"/><stop offset="1" stop-color="#C4CEDD"/></radialGradient>
+                <filter id="gorro-pelo" x="-15%" y="-25%" width="130%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="6"/></filter>
+              </defs>
+              <g id="gorro-desenho">
+                <path fill="url(#gorro-vermelho)" d="M20 80C21 45 46 14 79 12c21-1 38 12 41 34 1 8-2 14-6 17-1-13-9-24-21-27 5 14 7 29 5 44z"/>
+                <path fill="none" stroke="#5E060D" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" d="M93 36c-9-3-18-1-25 6M60 30c-9 8-15 20-17 34"/>
+                <path fill="none" stroke="#FF9AA0" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round" d="M44 34c8-10 20-16 33-17"/>
+                <rect x="10" y="70" width="98" height="25" rx="12.500" fill="url(#gorro-branco)" filter="url(#gorro-pelo)"/>
+                <circle cx="115" cy="66" r="11.500" fill="url(#gorro-branco)" filter="url(#gorro-pelo)"/>
+              </g>
+            </svg></span>
+            <span class="logotipo__pet"><svg class="logotipo__telhado" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path d="M5 29L60 6l55 23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pet</span>
+          </span>
+          <span class="heroi__frase">Banho e tosa, rações e tudo para o seu pet em Caieiras, com leva e traz.</span>
+        </h1>
+        <div class="heroi__botoes">
+          <a class="botao botao--principal" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20banho." target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Agendar banho pelo WhatsApp
+          </a>
+          <a class="botao botao--contorno" href="https://www.google.com/maps/dir/?api=1&amp;destination=Villa+Pet%2C+R.+Ang%C3%A9lica%2C+21+-+Vera+Tereza%2C+Caieiras+-+SP%2C+07717-430" target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>Como chegar
+          </a>
+        </div>
+        <p class="heroi__nota">
+          <span class="estrelas" role="img" aria-label="Cinco estrelas"><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg></span>
+          <span><strong>5,0 no Google</strong> em 51 avaliações</span>
+        </p>
+      </div>
+
+      <figure class="heroi__foto">
+        <div class="arco">
+          <picture><source type="image/avif" srcset="assets/img/fachada-topo-480.avif 480w, assets/img/fachada-topo-852.avif 852w" sizes="(min-width: 960px) 440px, 82vw"><source type="image/webp" srcset="assets/img/fachada-topo-480.webp 480w, assets/img/fachada-topo-852.webp 852w" sizes="(min-width: 960px) 440px, 82vw"><img src="assets/img/fachada-topo-852.jpg" srcset="assets/img/fachada-topo-480.jpg 480w, assets/img/fachada-topo-852.jpg 852w" sizes="(min-width: 960px) 440px, 82vw" width="852" height="1065" alt="Fachada da Villa Pet em Caieiras, com o letreiro laranja, o toldo azul e o carro do leva e traz na frente" fetchpriority="high" decoding="async"></picture>
+        </div>
+        <svg class="arco__neve" viewBox="0 0 400 500" aria-hidden="true">
+          <defs><linearGradient id="arco-neve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient></defs>
+          <path fill="url(#arco-neve)" d="M21.1 112.8L23 105.9L25.3 99.1L27.9 92.4L30.9 85.9L34.3 79.6L38 73.4L41.7 67.2L45.6 61L50.1 55.2L55.3 50.1L60.9 45.5L66.4 40.8L71.5 35.5L76.5 30L81.9 24.9L87.9 20.7L94.2 16.8L100.3 12.4L106 7.4L112 2.4L118.7 -1.2L126 -3.2L133.6 -4.4L141 -5.9L148.1 -8.2L155.2 -10.6L162.7 -11.7L170.3 -11.6L177.8 -11.5L185.1 -12.5L192.5 -14.9L200 -17.2L207.6 -18L215.2 -17.1L222.7 -15.5L230.2 -14.6L237.8 -14.2L245.3 -13.1L252.4 -10.3L259.1 -6.1L265.6 -2L272.4 1.1L279.5 3.2L286.6 5.4L293.3 8.7L299.5 12.8L305.7 16.9L312.2 20.4L318.9 23.7L325.2 27.7L330.6 32.8L335.3 38.7L339.8 44.7L344.5 50.4L349.3 55.8L353.7 61.6L357.6 67.7L361.2 74.1L364.8 80.3L368.4 86.4L371.8 92.6L374.8 99.1L377.1 105.8L378.9 112.8Q359.8 105.6 358.6 88.3Q330.1 91.9 338.9 64.5Q320.3 62.3 315.6 44.2Q288.2 58.8 289.4 27.8Q271.2 31.2 260.9 15.8Q234.6 58.3 230.8 8.5Q213.7 28.5 200 6Q187.6 44.3 169.2 8.5Q157.2 24.6 139.1 15.8Q140.7 59.4 110.6 27.8Q104.9 47.8 84.4 44.2Q87 70.7 61.1 64.5Q61.2 84.7 41.4 88.3Q48.3 110.4 25.6 115Z"/>
+        </svg>
+        <div class="heroi__rosto">
+          <picture><source type="image/avif" srcset="assets/img/pet-rosto-160.avif 160w, assets/img/pet-rosto-320.avif 320w" sizes="(min-width: 960px) 132px, 96px"><source type="image/webp" srcset="assets/img/pet-rosto-160.webp 160w, assets/img/pet-rosto-320.webp 320w" sizes="(min-width: 960px) 132px, 96px"><img src="assets/img/pet-rosto-320.jpg" srcset="assets/img/pet-rosto-160.jpg 160w, assets/img/pet-rosto-320.jpg 320w" sizes="(min-width: 960px) 132px, 96px" width="320" height="320" alt="Shih-tzu de lacinho rosa, cliente da Villa Pet" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="selo-giro" aria-hidden="true">
+          <svg class="selo-giro__texto" viewBox="0 0 140 140">
+            <defs><path id="selo-circulo" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+            <text><textPath href="#selo-circulo" startOffset="0">LEVA E TRAZ • BUSCAMOS O SEU PET EM CASA • </textPath></text>
+          </svg>
+          <svg class="selo-giro__icone"><use href="#i-carro"/></svg>
+        </div>
+      </figure>
+    </div>
+
+    <canvas class="cena cena--frente" data-cena="frente" aria-hidden="true"></canvas>
+
+    <div class="heroi__neve" aria-hidden="true">
+      <svg class="neve-base" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <defs><linearGradient id="neve-degrade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6EDF7"/></linearGradient></defs>
+        <path fill="#B9CCE4" fill-opacity=".5" d="M0 52C160 12 300 74 470 46S780 8 980 44s310 38 460-12v88H0z"/>
+        <path fill="url(#neve-degrade)" d="M0 72c140-38 320 22 500-8s320-36 510-4 290 36 430-8v68H0z"/>
+      </svg>
+      <svg class="pegadas" viewBox="0 0 260 70">
+        <g>
+          <g transform="translate(18 34) rotate(68) scale(.95)"><use href="#i-pata" width="24" height="24"/></g>
+          <g transform="translate(78 12) rotate(74) scale(.95)"><use href="#i-pata" width="24" height="24"/></g>
+          <g transform="translate(132 38) rotate(80) scale(.95)"><use href="#i-pata" width="24" height="24"/></g>
+          <g transform="translate(192 16) rotate(86) scale(.95)"><use href="#i-pata" width="24" height="24"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="faixa" aria-label="Destaques da Villa Pet">
+    <ul class="cont faixa__lista">
+      <li class="faixa__item revelar">
+        <svg class="icone-g" aria-hidden="true"><use href="#i-estrela"/></svg>
+        <p><strong>Nota 5,0 no Google</strong><span>51 avaliações de clientes</span></p>
+      </li>
+      <li class="faixa__item revelar" style="--i:1">
+        <svg class="icone-g" aria-hidden="true"><use href="#i-carro"/></svg>
+        <p><strong>Leva e traz</strong><span>Buscamos e levamos o seu pet de carro</span></p>
+      </li>
+      <li class="faixa__item revelar" style="--i:2">
+        <svg class="icone-g" aria-hidden="true"><use href="#i-banho"/></svg>
+        <p><strong>Banho e tosa</strong><span>Para todos os portes, do pequeno ao grandão</span></p>
+      </li>
+      <li class="faixa__item revelar" style="--i:3">
+        <svg class="icone-g" aria-hidden="true"><use href="#i-sol"/></svg>
+        <p><strong>Domingo também</strong><span>Aberto aos domingos de manhã</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- NATAL: CARTÃO DE PRESENTE -->
+  <section class="epoca epoca--natal presente" aria-labelledby="presente-titulo">
+    <div class="cont">
+      <div class="presente__cartao revelar">
+        <span class="presente__fita presente__fita--v" aria-hidden="true"></span>
+        <span class="presente__fita presente__fita--h" aria-hidden="true"></span>
+        <svg class="presente__laco" viewBox="0 0 200 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="cetim-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2707A"/><stop offset=".35" stop-color="#C81E2E"/><stop offset=".7" stop-color="#8C0F1C"/><stop offset="1" stop-color="#B91A2A"/></linearGradient>
+            <linearGradient id="cetim-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2707A"/><stop offset=".35" stop-color="#C81E2E"/><stop offset=".7" stop-color="#8C0F1C"/><stop offset="1" stop-color="#B91A2A"/></linearGradient>
+            <linearGradient id="cetim-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E24B58"/><stop offset="1" stop-color="#8C0F1C"/></linearGradient>
+          </defs>
+          <path fill="url(#cetim-c)" d="M92 70c-10 22-26 44-46 66l22-6 6 18c14-24 24-48 30-74z"/>
+          <path fill="url(#cetim-c)" d="M108 70c10 22 26 44 46 66l-22-6-6 18c-14-24-24-48-30-74z"/>
+          <path fill="url(#cetim-a)" d="M96 62C70 22 34 8 14 20 0 30 4 58 22 72c20 14 52 10 74-4z"/>
+          <path fill="#6E0A14" fill-opacity=".55" d="M92 62C70 44 46 38 28 44c12-2 40 6 62 22z"/>
+          <path fill="url(#cetim-b)" d="M104 62c26-40 62-54 82-42 14 10 10 38-8 52-20 14-52 10-74-4z"/>
+          <path fill="#6E0A14" fill-opacity=".55" d="M108 62c22-18 46-24 64-18-12-2-40 6-62 22z"/>
+          <path fill="none" stroke="#FFC2C6" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" d="M22 28c14-8 38 2 58 22M178 28c-14-8-38 2-58 22"/>
+          <rect x="86" y="50" width="28" height="30" rx="9" fill="url(#cetim-a)"/>
+          <path fill="none" stroke="#FFC2C6" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" d="M93 56c4-2 10-2 14 0"/>
+        </svg>
+
+        <div class="presente__texto">
+          <p class="rotulo rotulo--ouro">Especial de Natal</p>
+          <h2 id="presente-titulo">Seu pet cheiroso e arrumado <em>para a noite de Natal.</em></h2>
+          <p>Reserve o banho e tosa de Natal pelo WhatsApp. Se preferir, o carro da Villa Pet busca o seu pet em casa e leva de volta.</p>
+          <a class="botao botao--natal" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20reservar%20o%20banho%20de%20Natal%20do%20meu%20pet." target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Reservar o banho de Natal
+          </a>
+          <p class="presente__etiqueta" aria-hidden="true"><b><span>De:</span> Villa Pet</b> <b><span>Para:</span> o seu pet</b></p>
+        </div>
+
+        <div class="presente__arte" aria-hidden="true">
+          <svg class="saco" viewBox="0 0 220 260">
+            <defs>
+              <linearGradient id="saco-corpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D97700"/><stop offset=".18" stop-color="#F7A11A"/><stop offset=".6" stop-color="#F39200"/><stop offset="1" stop-color="#C66A00"/></linearGradient>
+              <linearGradient id="saco-topo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25A"/><stop offset="1" stop-color="#F0A21A"/></linearGradient>
+              <linearGradient id="saco-fita" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C0F1C"/><stop offset=".4" stop-color="#D8323F"/><stop offset=".6" stop-color="#EE6570"/><stop offset="1" stop-color="#9C1220"/></linearGradient>
+              <linearGradient id="saco-fita-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE6570"/><stop offset=".45" stop-color="#C81E2E"/><stop offset="1" stop-color="#8C0F1C"/></linearGradient>
+            </defs>
+            <ellipse cx="110" cy="246" rx="86" ry="9" fill="#3B2A12" fill-opacity=".22"/>
+            <path fill="url(#saco-corpo)" d="M44 52h132c2 60 8 120 14 180-52 12-108 12-160 0 6-60 12-120 14-180z"/>
+            <path fill="#A85600" fill-opacity=".28" d="M176 52c2 60 8 120 14 180-10 2-20 4-30 5 2-62 0-124-6-185z"/>
+            <path fill="#FFD98A" fill-opacity=".35" d="M52 60c-2 56-7 112-12 166 4 1 8 2 12 2 2-56 6-112 10-168z"/>
+            <path fill="url(#saco-topo)" d="M42 30l8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6v24H42z"/>
+            <path fill="none" stroke="#C97700" stroke-width="2" stroke-dasharray="5 5" d="M46 44h128"/>
+            <circle cx="130" cy="168" r="42" fill="#FFF8EC"/>
+            <circle cx="130" cy="168" r="42" fill="none" stroke="#1F4E9C" stroke-width="3"/>
+            <g style="color:#1F4E9C" transform="translate(100 138) scale(2.500)"><use href="#i-pata" width="24" height="24"/></g>
+            <rect x="66" y="52" width="22" height="182" fill="url(#saco-fita)"/>
+            <path fill="url(#saco-fita-h)" d="M43 92h134l1.500 22H42z"/>
+            <path fill="url(#cetim-c)" d="M72 104c-8 16-18 30-32 42l16-2 3 14c12-16 20-34 24-54z"/>
+            <path fill="url(#cetim-c)" d="M84 104c8 16 18 30 32 42l-16-2-3 14c-12-16-20-34-24-54z"/>
+            <path fill="url(#cetim-a)" d="M74 100C56 70 30 62 16 72c-10 8-6 28 8 36 16 9 36 4 50-8z"/>
+            <path fill="url(#cetim-b)" d="M82 100c18-30 44-38 58-28 10 8 6 28-8 36-16 9-36 4-50-8z"/>
+            <path fill="#6E0A14" fill-opacity=".5" d="M72 100c-14-12-30-16-44-12 10 0 28 4 42 16zM84 100c14-12 30-16 44-12-10 0-28 4-42 16z"/>
+            <rect x="67" y="90" width="22" height="24" rx="7" fill="url(#cetim-a)"/>
+          </svg>
+          <svg class="selo-ouro" viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="ouro-selo" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".35" stop-color="#F3CC5A"/><stop offset=".75" stop-color="#C8922A"/><stop offset="1" stop-color="#8E6208"/></radialGradient>
+              <path id="selo-texto" d="M60 60m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/>
+            </defs>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#ouro-selo)" stroke-width="11" stroke-linecap="round" stroke-dasharray=".1 13.090"/>
+            <circle cx="60" cy="60" r="50" fill="url(#ouro-selo)"/>
+            <circle cx="60" cy="60" r="44.500" fill="none" stroke="#FFF3C0" stroke-opacity=".8" stroke-width="1"/>
+            <circle cx="60" cy="60" r="27" fill="none" stroke="#8E6208" stroke-opacity=".55" stroke-width="1"/>
+            <text class="selo-ouro__texto"><textPath href="#selo-texto" startOffset="0">FELIZ NATAL • VILLA PET • </textPath></text>
+            <g style="color:#FFF6C8" transform="translate(42.800 43.800) scale(1.400)"><use href="#i-pata" width="24" height="24"/></g>
+            <g style="color:#8A5E08" transform="translate(43.200 43) scale(1.400)"><use href="#i-pata" width="24" height="24"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANO NOVO: CONVITE COM CONTAGEM REGRESSIVA -->
+  <section class="epoca epoca--anonovo convite" aria-labelledby="convite-titulo">
+    <div class="cont">
+      <div class="convite__cartao revelar">
+        <span class="convite__canto convite__canto--1" aria-hidden="true"></span><span class="convite__canto convite__canto--2" aria-hidden="true"></span><span class="convite__canto convite__canto--3" aria-hidden="true"></span><span class="convite__canto convite__canto--4" aria-hidden="true"></span>
+        <div class="convite__tacas" aria-hidden="true">
+          <svg class="tacas" viewBox="0 0 240 250">
+            <defs>
+              <linearGradient id="espumante" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".25" stop-color="#F6D477"/><stop offset="1" stop-color="#D99A1E"/></linearGradient>
+              <linearGradient id="vidro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset=".75" stop-color="#FFFFFF" stop-opacity=".04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".24"/></linearGradient>
+              <clipPath id="liquido"><path d="M-16.400 24C-15.300 60-9.800 84-1.600 92h3.200C9.800 84 15.300 60 16.400 24z"/></clipPath>
+              <g id="taca">
+                <path fill="url(#vidro)" d="M-17 0C-17 54-11 85-1.600 93v62l-17 6.500h37.200l-17-6.500V93C11 85 17 54 17 0z"/>
+                <g clip-path="url(#liquido)">
+                  <rect x="-18" y="22" width="36" height="74" fill="url(#espumante)"/>
+                  <circle class="bolha" cx="-7" cy="84" r="1.400" style="--t:2.600s;--d:0s"/>
+                  <circle class="bolha" cx="3" cy="88" r="1.100" style="--t:3.100s;--d:.5s"/>
+                  <circle class="bolha" cx="-2" cy="86" r="1.600" style="--t:2.200s;--d:1.100s"/>
+                  <circle class="bolha" cx="8" cy="80" r="1.200" style="--t:2.900s;--d:1.600s"/>
+                  <circle class="bolha" cx="-10" cy="76" r="1" style="--t:3.400s;--d:.9s"/>
+                  <circle class="bolha" cx="5" cy="84" r="1.500" style="--t:2.400s;--d:2s"/>
+                  <circle class="bolha" cx="-4" cy="90" r="1.200" style="--t:2.800s;--d:1.400s"/>
+                  <circle class="bolha" cx="11" cy="72" r=".9" style="--t:3.600s;--d:.2s"/>
+                </g>
+                <ellipse cx="0" cy="24" rx="16.300" ry="3" fill="#FFF8DC"/>
+                <path fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" d="M-17 0C-17 54-11 85-1.600 93v62l-17 6.500h37.200l-17-6.500V93C11 85 17 54 17 0"/>
+                <ellipse cx="0" cy="0" rx="17" ry="3.300" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.600"/>
+                <path fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2.200" stroke-linecap="round" d="M-12.500 9c.3 30 3 52 7.500 68"/>
+                <path fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.200" stroke-linecap="round" d="M12.800 9c-.3 22-2 40-5 56"/>
+              </g>
+            </defs>
+            <g transform="translate(84 56) rotate(-13)"><use href="#taca"/></g>
+            <g transform="translate(156 56) rotate(13)"><use href="#taca"/></g>
+            <g class="tacas__brilho" fill="#FFE9A6">
+              <path d="M120 22l3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/>
+              <path d="M148 10l1.500 6 6 1.500-6 1.500-1.500 6-1.500-6-6-1.500 6-1.500z" opacity=".8"/>
+              <path d="M94 6l1.200 4.800 4.800 1.200-4.800 1.200L94 18l-1.200-4.800-4.800-1.200 4.800-1.200z" opacity=".7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="convite__texto">
+          <p class="rotulo rotulo--ouro">Contagem regressiva</p>
+          <h2 id="convite-titulo">A virada para <em class="ouro" data-proximo-ano>2027</em> vem aí.</h2>
+          <div class="contagem" data-contagem role="timer" aria-label="Tempo que falta para o Ano Novo">
+            <p class="contagem__bloco"><span class="contagem__numero" data-c="dias">00</span><span class="contagem__nome">dias</span></p>
+            <p class="contagem__bloco"><span class="contagem__numero" data-c="horas">00</span><span class="contagem__nome">horas</span></p>
+            <p class="contagem__bloco"><span class="contagem__numero" data-c="min">00</span><span class="contagem__nome">min</span></p>
+            <p class="contagem__bloco"><span class="contagem__numero" data-c="seg">00</span><span class="contagem__nome">seg</span></p>
+          </div>
+          <p class="convite__chamada">Comece o ano com o pet de banho tomado. Reserve desde já o primeiro banho de <span data-proximo-ano>2027</span>.</p>
+          <a class="botao botao--ouro" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20reservar%20um%20banho%20para%20o%20come%C3%A7o%20do%20ano." target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Reservar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="secao servicos" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="cont">
+      <header class="secao__cab">
+        <p class="rotulo revelar">Serviços</p>
+        <h2 id="servicos-titulo" class="revelar" style="--i:1">Tudo para o seu pet, <em>pertinho de casa.</em></h2>
+        <p class="secao__intro revelar" style="--i:2">Do banho caprichado à ração do mês, é só chamar no WhatsApp que a gente combina tudo com você.</p>
+      </header>
+
+      <ul class="cartoes">
+        <li class="cartao cartao--destaque revelar">
+          <span class="cartao__num" aria-hidden="true">01</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-banho"/></svg></span>
+          <h3>Banho e tosa</h3>
+          <p>Banho caprichado e tosa feita com calma e carinho, para cães de todos os portes. Os grandões também são muito bem-vindos.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20banho%20e%20tosa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre banho e tosa">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+        <li class="cartao cartao--destaque cartao--sol revelar" style="--i:1">
+          <span class="cartao__num" aria-hidden="true">02</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-carro"/></svg></span>
+          <h3>Leva e traz</h3>
+          <p>Sem tempo de trazer? O carro da Villa Pet busca o seu pet em casa e leva de volta depois do banho.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20como%20funciona%20o%20leva%20e%20traz." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre o leva e traz">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+        <li class="cartao revelar">
+          <span class="cartao__num" aria-hidden="true">03</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-racao"/></svg></span>
+          <h3>Rações</h3>
+          <p>Várias marcas e variedades para você achar a ração certa para o seu pet.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20ra%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre rações">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+        <li class="cartao revelar" style="--i:1">
+          <span class="cartao__num" aria-hidden="true">04</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-peixe"/></svg></span>
+          <h3>Aquarismo</h3>
+          <p>Nosso setor mais novo, para quem é apaixonado por aquário.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20o%20setor%20de%20aquarismo." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre aquarismo">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+        <li class="cartao revelar" style="--i:2">
+          <span class="cartao__num" aria-hidden="true">05</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-ave"/></svg></span>
+          <h3>Aves</h3>
+          <p>Calopsitas mansas, outros pássaros e os itens de que as aves precisam.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20as%20aves." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre aves">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+        <li class="cartao revelar" style="--i:3">
+          <span class="cartao__num" aria-hidden="true">06</span>
+          <span class="cartao__icone" aria-hidden="true"><svg><use href="#i-osso"/></svg></span>
+          <h3>Acessórios</h3>
+          <p>Acessórios, medicamentos e muito mais. Tudo relacionado a pet você encontra aqui.</p>
+          <a class="cartao__link" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20saber%20sobre%20acess%C3%B3rios." target="_blank" rel="noopener" aria-label="Falar no WhatsApp sobre acessórios">Falar no WhatsApp<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ANO NOVO: CUIDADO COM OS PETS NA VIRADA -->
+  <section class="epoca epoca--anonovo secao virada" aria-labelledby="virada-titulo">
+    <div class="cont">
+      <header class="secao__cab">
+        <p class="rotulo rotulo--ouro revelar">Cuidado na virada</p>
+        <h2 id="virada-titulo" class="revelar" style="--i:1">Fogos lá fora, <em>pet tranquilo aqui dentro.</em></h2>
+        <p class="secao__intro revelar" style="--i:2">O barulho dos fogos assusta muitos cães, gatos e aves. Com alguns cuidados simples, a virada fica mais tranquila para todo mundo.</p>
+      </header>
+      <ol class="dicas">
+        <li class="dica revelar"><svg class="icone-g" aria-hidden="true"><use href="#i-casa"/></svg><h3>Dentro de casa</h3><p>Deixe o pet em um cômodo fechado e tranquilo, com portas, janelas e portões bem trancados.</p></li>
+        <li class="dica revelar" style="--i:1"><svg class="icone-g" aria-hidden="true"><use href="#i-plaquinha"/></svg><h3>Plaquinha na coleira</h3><p>Coloque uma identificação com o seu telefone. Muitos pets fogem assustados nessa noite.</p></li>
+        <li class="dica revelar" style="--i:2"><svg class="icone-g" aria-hidden="true"><use href="#i-cama"/></svg><h3>Um cantinho seguro</h3><p>Prepare a caminha, um cobertor, os brinquedos preferidos e água fresca por perto.</p></li>
+        <li class="dica revelar"><svg class="icone-g" aria-hidden="true"><use href="#i-musica"/></svg><h3>Som ambiente</h3><p>TV ligada ou música em volume baixo ajudam a abafar o barulho dos fogos.</p></li>
+        <li class="dica revelar" style="--i:1"><svg class="icone-g" aria-hidden="true"><use href="#i-bola"/></svg><h3>Passeio mais cedo</h3><p>Brinque e passeie durante o dia, para ele chegar à noite mais cansado e calmo.</p></li>
+        <li class="dica revelar" style="--i:2"><svg class="icone-g" aria-hidden="true"><use href="#i-coracao"/></svg><h3>Calma e companhia</h3><p>Fique por perto e aja com naturalidade. Nunca deixe o pet preso em corrente e, se ele sofre muito, converse antes com o veterinário.</p></li>
+      </ol>
+      <div class="virada__rodape revelar">
+        <p>Aqui no site os fogos são silenciosos. Lá fora, nem sempre.</p>
+        <a class="botao botao--ouro" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20uma%20dica%20para%20cuidar%20do%20meu%20pet%20na%20virada." target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Tirar uma dúvida no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="secao galeria" id="clientes" aria-labelledby="clientes-titulo">
+    <div class="cont">
+      <header class="secao__cab secao__cab--lado">
+        <div>
+          <p class="rotulo revelar">Galeria</p>
+          <h2 id="clientes-titulo" class="revelar" style="--i:1">Nossos clientes, <em>sempre fazendo pose.</em></h2>
+        </div>
+        <p class="secao__intro revelar" style="--i:2">Alguns dos pets que já passaram pela Villa Pet, em ensaios cheios de charme.</p>
+      </header>
+    </div>
+    <div class="galeria__grade">
+      <div class="galeria__coluna">
+        <figure class="retrato retrato--jardim revelar">
+          <div class="retrato__moldura"><picture><source type="image/avif" srcset="assets/img/pet-jardim-480.avif 480w, assets/img/pet-jardim-900.avif 900w" sizes="(min-width: 960px) 23vw, 44vw"><source type="image/webp" srcset="assets/img/pet-jardim-480.webp 480w, assets/img/pet-jardim-900.webp 900w" sizes="(min-width: 960px) 23vw, 44vw"><img src="assets/img/pet-jardim-900.jpg" srcset="assets/img/pet-jardim-480.jpg 480w, assets/img/pet-jardim-900.jpg 900w" sizes="(min-width: 960px) 23vw, 44vw" width="1147" height="1371" alt="Shih-tzu sorridente de gravata verde em um cenário de jardim com casinha" loading="lazy" decoding="async"></picture></div>
+          <figcaption>No jardim, de gravata</figcaption>
+        </figure>
+        <figure class="retrato retrato--heroi revelar">
+          <div class="retrato__moldura"><picture><source type="image/avif" srcset="assets/img/pet-heroi-480.avif 480w, assets/img/pet-heroi-900.avif 900w" sizes="(min-width: 960px) 23vw, 44vw"><source type="image/webp" srcset="assets/img/pet-heroi-480.webp 480w, assets/img/pet-heroi-900.webp 900w" sizes="(min-width: 960px) 23vw, 44vw"><img src="assets/img/pet-heroi-900.jpg" srcset="assets/img/pet-heroi-480.jpg 480w, assets/img/pet-heroi-900.jpg 900w" sizes="(min-width: 960px) 23vw, 44vw" width="900" height="1600" alt="Cachorrinho branco com capa vermelha de super-herói em um cenário de cidade" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Super-herói de capa</figcaption>
+        </figure>
+      </div>
+      <div class="galeria__coluna">
+        <figure class="retrato retrato--princesa revelar" style="--i:1">
+          <div class="retrato__moldura"><picture><source type="image/avif" srcset="assets/img/pet-princesa-480.avif 480w, assets/img/pet-princesa-900.avif 900w" sizes="(min-width: 960px) 23vw, 44vw"><source type="image/webp" srcset="assets/img/pet-princesa-480.webp 480w, assets/img/pet-princesa-900.webp 900w" sizes="(min-width: 960px) 23vw, 44vw"><img src="assets/img/pet-princesa-900.jpg" srcset="assets/img/pet-princesa-480.jpg 480w, assets/img/pet-princesa-900.jpg 900w" sizes="(min-width: 960px) 23vw, 44vw" width="1086" height="1448" alt="Shih-tzu com lacinho no topete em um cenário cor-de-rosa com a placa Princesa" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Princesa, toda de rosa</figcaption>
+        </figure>
+        <figure class="retrato retrato--golden revelar" style="--i:1">
+          <div class="retrato__moldura"><picture><source type="image/avif" srcset="assets/img/pet-golden-480.avif 480w, assets/img/pet-golden-900.avif 900w" sizes="(min-width: 960px) 23vw, 44vw"><source type="image/webp" srcset="assets/img/pet-golden-480.webp 480w, assets/img/pet-golden-900.webp 900w" sizes="(min-width: 960px) 23vw, 44vw"><img src="assets/img/pet-golden-900.jpg" srcset="assets/img/pet-golden-480.jpg 480w, assets/img/pet-golden-900.jpg 900w" sizes="(min-width: 960px) 23vw, 44vw" width="1024" height="1536" alt="Golden retriever sentado, de gravatinha, em um cenário azul com patinhas" loading="lazy" decoding="async"></picture></div>
+          <figcaption>Golden no cenário azul</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- A LOJA -->
+  <section class="secao loja" id="loja" aria-labelledby="loja-titulo">
+    <div class="cont loja__grade">
+      <figure class="loja__foto revelar">
+        <div class="impressao">
+          <picture><source type="image/avif" srcset="assets/img/fachada-carro-540.avif 540w, assets/img/fachada-carro-1086.avif 1086w" sizes="(min-width: 960px) 34vw, 76vw"><source type="image/webp" srcset="assets/img/fachada-carro-540.webp 540w, assets/img/fachada-carro-1086.webp 1086w" sizes="(min-width: 960px) 34vw, 76vw"><img src="assets/img/fachada-carro-1086.jpg" srcset="assets/img/fachada-carro-540.jpg 540w, assets/img/fachada-carro-1086.jpg 1086w" sizes="(min-width: 960px) 34vw, 76vw" width="1086" height="1448" alt="Fachada da Villa Pet com o letreiro, o toldo azul e o carro do leva e traz estacionado na rua" loading="lazy" decoding="async"></picture>
+        </div>
+        <figcaption>A fachada na R. Angélica e o carro do leva e traz</figcaption>
+      </figure>
+      <div class="loja__texto">
+        <p class="rotulo revelar">A loja</p>
+        <h2 id="loja-titulo" class="revelar" style="--i:1">Loja de bairro, <em>carinho de sobra.</em></h2>
+        <p class="revelar" style="--i:2">Quem entra na Villa Pet é recebido pela <strong>Juliana</strong> e pelo <strong>William</strong> com a atenção, a paciência e o carinho que os clientes fazem questão de elogiar.</p>
+        <p class="revelar" style="--i:3">A loja tem ração de várias marcas, o novo setor de aquarismo, aves e tudo de que o seu pet precisa. E, no dia do banho, o nosso carro busca o seu pet em casa.</p>
+        <p class="loja__nota revelar" style="--i:4"><svg class="icone" aria-hidden="true"><use href="#i-pata"/></svg>Uma cliente conta que o cachorro dela entra sozinho no carro da Villa Pet quando chegamos para <span class="junto">buscá-lo</span>.</p>
+      </div>
+    </div>
+    <div class="loja__racoes">
+      <figure class="racao racao--larga revelar">
+        <picture><source type="image/avif" srcset="assets/img/racoes-3-800.avif 800w, assets/img/racoes-3-1600.avif 1600w" sizes="(min-width: 960px) 56vw, 100vw"><source type="image/webp" srcset="assets/img/racoes-3-800.webp 800w, assets/img/racoes-3-1600.webp 1600w" sizes="(min-width: 960px) 56vw, 100vw"><img src="assets/img/racoes-3-1600.jpg" srcset="assets/img/racoes-3-800.jpg 800w, assets/img/racoes-3-1600.jpg 1600w" sizes="(min-width: 960px) 56vw, 100vw" width="1600" height="900" alt="Pilhas de sacos de ração de diversas marcas dentro da Villa Pet" loading="lazy" decoding="async"></picture>
+      </figure>
+      <figure class="racao racao--alta revelar" style="--i:1">
+        <picture><source type="image/avif" srcset="assets/img/racoes-1-480.avif 480w, assets/img/racoes-1-900.avif 900w" sizes="(min-width: 960px) 20vw, 48vw"><source type="image/webp" srcset="assets/img/racoes-1-480.webp 480w, assets/img/racoes-1-900.webp 900w" sizes="(min-width: 960px) 20vw, 48vw"><img src="assets/img/racoes-1-900.jpg" srcset="assets/img/racoes-1-480.jpg 480w, assets/img/racoes-1-900.jpg 900w" sizes="(min-width: 960px) 20vw, 48vw" width="900" height="1600" alt="Sacos de ração de várias marcas empilhados até o alto na loja" loading="lazy" decoding="async"></picture>
+      </figure>
+      <figure class="racao racao--alta revelar" style="--i:2">
+        <picture><source type="image/avif" srcset="assets/img/racoes-2-480.avif 480w, assets/img/racoes-2-900.avif 900w" sizes="(min-width: 960px) 20vw, 48vw"><source type="image/webp" srcset="assets/img/racoes-2-480.webp 480w, assets/img/racoes-2-900.webp 900w" sizes="(min-width: 960px) 20vw, 48vw"><img src="assets/img/racoes-2-900.jpg" srcset="assets/img/racoes-2-480.jpg 480w, assets/img/racoes-2-900.jpg 900w" sizes="(min-width: 960px) 20vw, 48vw" width="900" height="1600" alt="Corredor da loja com fileiras de sacos de ração" loading="lazy" decoding="async"></picture>
+      </figure>
+      <p class="loja__legenda">Ração de várias marcas, para todos os gostos e tamanhos.</p>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="secao avaliacoes" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+    <div class="cont avaliacoes__grade">
+      <header class="avaliacoes__cab">
+        <p class="rotulo revelar">Avaliações</p>
+        <h2 id="avaliacoes-titulo" class="revelar" style="--i:1">O que os clientes <em>dizem.</em></h2>
+        <div class="nota revelar" style="--i:2">
+          <p class="nota__numero">5,0</p>
+          <div>
+            <span class="estrelas" role="img" aria-label="Cinco estrelas"><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg><svg aria-hidden="true"><use href="#i-estrela-cheia"/></svg></span>
+            <p class="nota__texto">51 avaliações no Google</p>
+          </div>
+        </div>
+        <a class="link-seta revelar" style="--i:3" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Pet%2C+R.+Ang%C3%A9lica%2C+21+-+Vera+Tereza%2C+Caieiras+-+SP" target="_blank" rel="noopener">Ver a Villa Pet no Google<svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </header>
+      <div class="depoimentos">
+        <div class="depoimentos__coluna">
+        <figure class="depoimento revelar">
+          <blockquote><p>“Quero agradecer especialmente ao William e à Juliana pelo excelente atendimento! Foram muito atenciosos, prestativos e demonstraram muito carinho e cuidado. Atendimento nota 10!”</p></blockquote>
+          <figcaption><svg class="icone" aria-hidden="true"><use href="#i-estrela-cheia"/></svg>Avaliação no Google</figcaption>
+        </figure>
+        <figure class="depoimento revelar">
+          <blockquote><p>“Excelente trabalho de banho e tosa, fora todas as variedades que tem. Recomendo.”</p></blockquote>
+          <figcaption><svg class="icone" aria-hidden="true"><use href="#i-estrela-cheia"/></svg>Avaliação no Google</figcaption>
+        </figure>
+        </div>
+        <div class="depoimentos__coluna">
+        <figure class="depoimento revelar" style="--i:1">
+          <blockquote><p>“Loja completa com bom atendimento, diversas rações e marcas. O novo setor de aquarismo está top!! Tudo relacionado a pet você encontra lá.”</p></blockquote>
+          <figcaption><svg class="icone" aria-hidden="true"><use href="#i-estrela-cheia"/></svg>Avaliação no Google</figcaption>
+        </figure>
+        <div class="depoimento depoimento--resumo revelar" style="--i:1">
+          <p>Uma cliente conta que só a equipe da Villa Pet consegue dar banho no cachorro grande dela, e que ele entra sozinho no carro quando vão <span class="junto">buscá-lo</span>.</p>
+          <p class="depoimento__fonte"><svg class="icone" aria-hidden="true"><use href="#i-estrela-cheia"/></svg>Resumo de uma avaliação no Google</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORÁRIO E ENDEREÇO -->
+  <section class="secao onde" id="onde" aria-labelledby="onde-titulo">
+    <div class="cont onde__grade">
+      <div class="onde__info">
+        <p class="rotulo revelar">Onde estamos</p>
+        <h2 id="onde-titulo" class="revelar" style="--i:1">Horário e <em>endereço.</em></h2>
+
+        <div class="onde__bloco revelar" style="--i:2">
+          <h3><svg class="icone" aria-hidden="true"><use href="#i-relogio"/></svg>Horário</h3>
+          <dl class="horarios">
+            <div data-dias="1,2,3,4,5,6"><dt>Segunda a sábado</dt><dd>das 9h às 20h</dd></div>
+            <div data-dias="0"><dt>Domingo</dt><dd>das 9h às 14h</dd></div>
+          </dl>
+          <p class="status status--claro" data-status="longo" hidden><span class="status__ponto" aria-hidden="true"></span><span data-status-texto></span></p>
+        </div>
+
+        <div class="onde__bloco revelar" style="--i:3">
+          <h3><svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>Endereço</h3>
+          <address>R. Angélica, 21, Vera Tereza<br>Caieiras/SP, CEP 07717-430</address>
+        </div>
+
+        <div class="onde__botoes revelar" style="--i:4">
+          <a class="botao botao--principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Villa+Pet%2C+R.+Ang%C3%A9lica%2C+21+-+Vera+Tereza%2C+Caieiras+-+SP%2C+07717-430" target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-pino"/></svg>Como chegar
+          </a>
+          <a class="botao botao--contorno" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20banho." target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="onde__mapa revelar" style="--i:2">
+        <iframe title="Mapa com a localização da Villa Pet em Caieiras" src="https://www.google.com/maps?q=Villa+Pet%2C+R.+Ang%C3%A9lica%2C+21+-+Vera+Tereza%2C+Caieiras+-+SP&amp;z=17&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="cont rodape__grade">
+    <div class="rodape__marca">
+      <span class="logotipo logotipo--rodape" aria-hidden="true">
+        <span class="logotipo__villa">Villa</span>
+        <span class="logotipo__pet"><svg class="logotipo__telhado" viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M5 29L60 6l55 23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Pet</span>
+      </span>
+      <p>Pet shop em Caieiras/SP. Banho e tosa, leva e traz, rações, aquarismo, aves e acessórios.</p>
+      <p class="rodape__epoca epoca epoca--natal">A Villa Pet deseja um Feliz Natal para você e para o seu pet.</p>
+      <p class="rodape__epoca epoca epoca--anonovo">A Villa Pet deseja um Feliz Ano Novo para você e para o seu pet.</p>
+    </div>
+    <div class="rodape__coluna">
+      <h2>Fale com a gente</h2>
+      <a class="rodape__whats" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20falar%20com%20a%20Villa%20Pet." target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg>WhatsApp (11) 97108-8719</a>
+      <p>R. Angélica, 21, Vera Tereza<br>Caieiras/SP</p>
+    </div>
+    <div class="rodape__coluna">
+      <h2>Horário</h2>
+      <p>Segunda a sábado, das 9h às 20h<br>Domingo, das 9h às 14h</p>
+    </div>
+  </div>
+  <div class="cont rodape__base">
+    <p>© <span data-ano>2026</span> Villa Pet. Todos os direitos reservados.</p>
+    <a href="privacidade.html">Política de privacidade</a>
+  </div>
+</footer>
+
+<a class="flutuante" href="https://wa.me/5511971088719?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20banho." target="_blank" rel="noopener" aria-label="Falar com a Villa Pet no WhatsApp">
+  <svg class="icone" aria-hidden="true"><use href="#i-whats"/></svg><span>WhatsApp</span>
+</a>
+
+<aside class="previa" data-previa aria-label="Prévia das versões do site">
+  <button class="previa__aba" type="button" data-previa-aba aria-expanded="true" aria-controls="previa-opcoes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Prévia</span>
+  </button>
+  <div class="previa__opcoes" id="previa-opcoes" role="group" aria-label="Escolha a versão do site">
+    <button type="button" data-epoca-botao="natal" aria-pressed="false">Natal</button>
+    <button type="button" data-epoca-botao="anonovo" aria-pressed="false">Ano Novo</button>
+    <button type="button" data-epoca-botao="padrao" aria-pressed="false">Ano todo</button>
+  </div>
+</aside>
+
+</body>
+</html>
